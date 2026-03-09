@@ -1,10 +1,13 @@
-import streamlit as st
-import os
 import json
+import os
+from dotenv import load_dotenv
 from groq import Groq
 
-# Inicializamos el cliente. Asegúrate de tener la variable de entorno GROQ_API_KEY configurada
-cliente_groq = Groq(api_key=st.secrets["GROQ_API_KEY"])
+# Cargar variables de entorno
+load_dotenv()
+
+# Inicializamos el cliente aquí, que es donde realmente se hacen las peticiones
+cliente_groq = Groq(api_key=os.getenv("GROQ_API_KEY"))
 
 PREGUNTAS = [
     "¿Qué tipo de problemas o proyectos te apasiona resolver en tu día a día, y qué herramientas o métodos utilizas para abordarlos?",

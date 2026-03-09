@@ -2,3 +2,6 @@ streamlit
 nltk
 scikit-learn
 groq
+pymongo
+python-dotenv
+bcrypt

@@ -9,10 +9,13 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.neighbors import KNeighborsClassifier
 
 # Descargas necesarias de NLTK (ejecutar una sola vez)
+# Descargas necesarias de NLTK (ejecutar una sola vez)
 try:
-    nltk.data.find('tokenizers/punkt')
+    # Ahora verificamos el recurso específico que causa el error
+    nltk.data.find('tokenizers/punkt_tab')
 except LookupError:
     nltk.download('punkt')
+    nltk.download('punkt_tab')
     nltk.download('stopwords')
 
 # Inicializar herramientas NLTK
